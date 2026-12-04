@@ -94,16 +94,21 @@ object OpenMelodyWidgetStateStore {
     }
 
     fun notifySystemSurfaces(context: Context) {
-        // Refresh Home Screen Widgets
+        // Refresh both Home Screen Widgets (4x2 Full & 4x1 Compact)
         val appWidgetManager = AppWidgetManager.getInstance(context)
-        val widgetComponent = ComponentName(context, OpenMelodyWidgetProvider::class.java)
-        val ids = appWidgetManager.getAppWidgetIds(widgetComponent)
-        if (ids.isNotEmpty()) {
-            val intent = Intent(context, OpenMelodyWidgetProvider::class.java).apply {
-                action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
-                putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
+        val providers = listOf(
+            OpenMelodyWidgetProvider::class.java,
+            OpenMelodyCompactWidgetProvider::class.java
+        )
+        for (cls in providers) {
+            val ids = appWidgetManager.getAppWidgetIds(ComponentName(context, cls))
+            if (ids.isNotEmpty()) {
+                val intent = Intent(context, cls).apply {
+                    action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
+                    putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
+                }
+                context.sendBroadcast(intent)
             }
-            context.sendBroadcast(intent)
         }
         // Request Quick Settings Tile refresh
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {

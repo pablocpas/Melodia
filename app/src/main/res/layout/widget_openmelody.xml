@@ -4,9 +4,10 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_card_bg"
     android:orientation="vertical"
-    android:padding="14dp">
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="14dp">
 
-    <!-- Header: circular tonal icon badge + device name + firmware pill -->
+    <!-- Clean minimal header: device name + subtle active mode -->
     <LinearLayout
         android:id="@+id/widget_header_container"
         android:layout_width="match_parent"
@@ -14,230 +15,80 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <FrameLayout
-            android:layout_width="34dp"
-            android:layout_height="34dp"
-            android:background="@drawable/widget_icon_circle">
-
-            <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:contentDescription="@string/app_name"
-                android:src="@drawable/ic_tile_anc"
-                android:tint="@color/widget_badge_fg" />
-        </FrameLayout>
-
-        <LinearLayout
+        <TextView
+            android:id="@+id/widget_device_name"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
             android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/widget_device_name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:fontFamily="sans-serif-medium"
-                android:maxLines="1"
-                android:text="Melodia"
-                android:textColor="@color/widget_on_surface"
-                android:textSize="14sp" />
-
-            <TextView
-                android:id="@+id/widget_status_line"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="Toca para abrir"
-                android:textColor="@color/widget_on_surface_variant"
-                android:textSize="11sp" />
-        </LinearLayout>
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
+            android:text="Melodia"
+            android:textColor="@color/widget_on_surface"
+            android:textSize="15sp" />
 
         <TextView
-            android:id="@+id/widget_fw_badge"
+            android:id="@+id/widget_status_line"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/widget_bat_card_bg"
+            android:layout_marginStart="8dp"
+            android:ellipsize="end"
             android:fontFamily="sans-serif-medium"
-            android:paddingHorizontal="9dp"
-            android:paddingVertical="4dp"
-            android:text="—"
+            android:maxLines="1"
+            android:text="Desactivado"
             android:textColor="@color/widget_on_surface_variant"
-            android:textSize="11sp" />
+            android:textSize="12sp" />
     </LinearLayout>
 
-    <!-- Battery Strip: 3 Material You tonal capsules with real progress bars -->
+    <!-- Hero: 3 floating high-DPI circular battery rings (zero inner boxes) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="10dp"
+        android:layout_marginVertical="8dp"
         android:layout_weight="1"
-        android:gravity="center_vertical"
+        android:gravity="center"
         android:orientation="horizontal">
 
-        <!-- Left Earbud -->
-        <LinearLayout
+        <ImageView
+            android:id="@+id/widget_ring_left"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginEnd="4dp"
             android:layout_weight="1"
-            android:background="@drawable/widget_bat_card_bg"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="6dp">
+            android:contentDescription="Batería izquierdo"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_preview_ring" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="IZQ"
-                    android:textColor="@color/widget_on_surface_variant"
-                    android:textSize="10sp" />
-
-                <TextView
-                    android:id="@+id/widget_bat_left"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="—"
-                    android:textColor="@color/widget_on_surface"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <ProgressBar
-                android:id="@+id/widget_prog_left"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="5dp"
-                android:layout_marginTop="5dp"
-                android:max="100"
-                android:progress="0"
-                android:progressDrawable="@drawable/widget_battery_progress" />
-        </LinearLayout>
-
-        <!-- Right Earbud -->
-        <LinearLayout
+        <ImageView
+            android:id="@+id/widget_ring_right"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginHorizontal="2dp"
             android:layout_weight="1"
-            android:background="@drawable/widget_bat_card_bg"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="6dp">
+            android:contentDescription="Batería derecho"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_preview_ring" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="DER"
-                    android:textColor="@color/widget_on_surface_variant"
-                    android:textSize="10sp" />
-
-                <TextView
-                    android:id="@+id/widget_bat_right"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="—"
-                    android:textColor="@color/widget_on_surface"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <ProgressBar
-                android:id="@+id/widget_prog_right"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="5dp"
-                android:layout_marginTop="5dp"
-                android:max="100"
-                android:progress="0"
-                android:progressDrawable="@drawable/widget_battery_progress" />
-        </LinearLayout>
-
-        <!-- Charging Case -->
-        <LinearLayout
+        <ImageView
+            android:id="@+id/widget_ring_case"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginStart="4dp"
             android:layout_weight="1"
-            android:background="@drawable/widget_bat_card_bg"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="6dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="CAJA"
-                    android:textColor="@color/widget_on_surface_variant"
-                    android:textSize="10sp" />
-
-                <TextView
-                    android:id="@+id/widget_bat_case"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="—"
-                    android:textColor="@color/widget_on_surface"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <ProgressBar
-                android:id="@+id/widget_prog_case"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="5dp"
-                android:layout_marginTop="5dp"
-                android:max="100"
-                android:progress="0"
-                android:progressDrawable="@drawable/widget_battery_progress" />
-        </LinearLayout>
+            android:contentDescription="Batería estuche"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_preview_ring" />
     </LinearLayout>
 
-    <!-- Unified Segmented ANC Control Dock -->
+    <!-- Tactile Material 3 Expressive pill controls -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="40dp"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/widget_dock_bg"
+        android:layout_height="38dp"
         android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="4dp">
+        android:orientation="horizontal">
 
         <LinearLayout
             android:id="@+id/widget_btn_anc"
             android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:background="@drawable/widget_pill_idle"
             android:gravity="center"
@@ -257,6 +108,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
                 android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
                 android:text="ANC"
                 android:textColor="@color/widget_on_surface_variant"
                 android:textSize="12sp" />
@@ -266,6 +118,7 @@
             android:id="@+id/widget_btn_off"
             android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:layout_marginHorizontal="3dp"
             android:layout_weight="1"
             android:background="@drawable/widget_pill_idle"
             android:gravity="center"
@@ -285,6 +138,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
                 android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
                 android:text="Off"
                 android:textColor="@color/widget_on_surface_variant"
                 android:textSize="12sp" />
@@ -294,6 +148,7 @@
             android:id="@+id/widget_btn_trans"
             android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:background="@drawable/widget_pill_idle"
             android:gravity="center"
@@ -313,6 +168,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
                 android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
                 android:text="Ambiente"
                 android:textColor="@color/widget_on_surface_variant"
                 android:textSize="12sp" />

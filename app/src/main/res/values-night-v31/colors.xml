@@ -10,4 +10,5 @@
     <color name="widget_on_pill_active">@android:color/system_accent1_900</color>
     <color name="widget_accent">@android:color/system_accent1_200</color>
     <color name="widget_progress_track">@android:color/system_neutral2_700</color>
+    <color name="widget_low_battery">#FFB4AB</color>
 </resources>

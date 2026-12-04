@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_card_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="10dp">
+
+    <!-- Left: Device title + crisp battery line -->
+    <LinearLayout
+        android:id="@+id/compact_header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/compact_device_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
+            android:text="Melodia"
+            android:textColor="@color/widget_on_surface"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/compact_battery_line"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
+            android:text="L — · R —"
+            android:textColor="@color/widget_on_surface_variant"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Right: 3 minimalist circular icon buttons -->
+    <FrameLayout
+        android:id="@+id/compact_btn_anc"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/widget_circle_idle">
+
+        <ImageView
+            android:id="@+id/compact_icon_anc"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center"
+            android:contentDescription="ANC"
+            android:src="@drawable/ic_anc_on"
+            android:tint="@color/widget_on_surface_variant" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/compact_btn_off"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/widget_circle_idle">
+
+        <ImageView
+            android:id="@+id/compact_icon_off"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center"
+            android:contentDescription="Off"
+            android:src="@drawable/ic_anc_off"
+            android:tint="@color/widget_on_surface_variant" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/compact_btn_trans"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/widget_circle_idle">
+
+        <ImageView
+            android:id="@+id/compact_icon_trans"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center"
+            android:contentDescription="Ambiente"
+            android:src="@drawable/ic_anc_ambient"
+            android:tint="@color/widget_on_surface_variant" />
+    </FrameLayout>
+</LinearLayout>

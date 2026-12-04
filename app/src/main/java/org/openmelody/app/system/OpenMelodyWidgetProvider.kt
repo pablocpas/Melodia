@@ -3,10 +3,8 @@ package org.openmelody.app.system
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.view.View
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CoroutineScope
@@ -18,8 +16,8 @@ import org.openmelody.app.protocol.AncMode
 import org.openmelody.app.protocol.NoiseControlGroup
 
 /**
- * Material You Expressive Home Screen Widget with live L/R/Case battery bars
- * and a unified segmented ANC / Off / Ambient dock.
+ * Material You Expressive Home Screen Widget (4x2):
+ * 3 floating anti-aliased circular battery rings + 3 clean pill ANC controls.
  */
 class OpenMelodyWidgetProvider : AppWidgetProvider() {
     companion object {
@@ -43,12 +41,7 @@ class OpenMelodyWidgetProvider : AppWidgetProvider() {
             CoroutineScope(Dispatchers.IO).launch {
                 try {
                     OpenMelodyQuickCommand.setAncMode(context.applicationContext, targetMode)
-                    val mgr = AppWidgetManager.getInstance(context)
-                    val ids = mgr.getAppWidgetIds(ComponentName(context, OpenMelodyWidgetProvider::class.java))
-                    val snap = OpenMelodyWidgetStateStore.read(context)
-                    for (id in ids) {
-                        mgr.updateAppWidget(id, buildRemoteViews(context, snap))
-                    }
+                    OpenMelodyWidgetStateStore.notifySystemSurfaces(context.applicationContext)
                 } finally {
                     pendingResult.finish()
                 }
@@ -63,26 +56,24 @@ class OpenMelodyWidgetProvider : AppWidgetProvider() {
         views.setTextViewText(R.id.widget_device_name, title)
         views.setTextViewText(R.id.widget_status_line, snap.ancMode.label)
 
-        if (!snap.firmwareShort.isNullOrBlank()) {
-            views.setViewVisibility(R.id.widget_fw_badge, View.VISIBLE)
-            views.setTextViewText(R.id.widget_fw_badge, snap.firmwareShort)
-        } else {
-            views.setViewVisibility(R.id.widget_fw_badge, View.GONE)
-        }
-
-        // Battery percentages + real progress bars
-        views.setTextViewText(R.id.widget_bat_left, snap.leftBattery?.let { "$it%" } ?: "—")
-        views.setTextViewText(R.id.widget_bat_right, snap.rightBattery?.let { "$it%" } ?: "—")
-        views.setTextViewText(R.id.widget_bat_case, snap.caseBattery?.let { "$it%" } ?: "—")
-
-        views.setProgressBar(R.id.widget_prog_left, 100, snap.leftBattery ?: 0, false)
-        views.setProgressBar(R.id.widget_prog_right, 100, snap.rightBattery ?: 0, false)
-        views.setProgressBar(R.id.widget_prog_case, 100, snap.caseBattery ?: 0, false)
+        // High-DPI circular battery rings rendered via Canvas
+        views.setImageViewBitmap(
+            R.id.widget_ring_left,
+            WidgetRingRenderer.renderBatteryRing(context, snap.leftBattery, "L")
+        )
+        views.setImageViewBitmap(
+            R.id.widget_ring_right,
+            WidgetRingRenderer.renderBatteryRing(context, snap.rightBattery, "R")
+        )
+        views.setImageViewBitmap(
+            R.id.widget_ring_case,
+            WidgetRingRenderer.renderBatteryRing(context, snap.caseBattery, "Caja")
+        )
 
         val activeFg = ContextCompat.getColor(context, R.color.widget_on_pill_active)
         val idleFg = ContextCompat.getColor(context, R.color.widget_on_surface_variant)
 
-        fun styleSegment(
+        fun stylePill(
             group: NoiseControlGroup,
             containerId: Int,
             iconId: Int,
@@ -99,11 +90,11 @@ class OpenMelodyWidgetProvider : AppWidgetProvider() {
             views.setInt(iconId, "setColorFilter", fg)
         }
 
-        styleSegment(NoiseControlGroup.ANC, R.id.widget_btn_anc, R.id.widget_icon_anc, R.id.widget_text_anc)
-        styleSegment(NoiseControlGroup.OFF, R.id.widget_btn_off, R.id.widget_icon_off, R.id.widget_text_off)
-        styleSegment(NoiseControlGroup.TRANSPARENCY, R.id.widget_btn_trans, R.id.widget_icon_trans, R.id.widget_text_trans)
+        stylePill(NoiseControlGroup.ANC, R.id.widget_btn_anc, R.id.widget_icon_anc, R.id.widget_text_anc)
+        stylePill(NoiseControlGroup.OFF, R.id.widget_btn_off, R.id.widget_icon_off, R.id.widget_text_off)
+        stylePill(NoiseControlGroup.TRANSPARENCY, R.id.widget_btn_trans, R.id.widget_icon_trans, R.id.widget_text_trans)
 
-        // Open main app when tapping header
+        // Tap header or rings to open Melodia
         val openIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
@@ -114,8 +105,11 @@ class OpenMelodyWidgetProvider : AppWidgetProvider() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         views.setOnClickPendingIntent(R.id.widget_header_container, openPi)
+        views.setOnClickPendingIntent(R.id.widget_ring_left, openPi)
+        views.setOnClickPendingIntent(R.id.widget_ring_right, openPi)
+        views.setOnClickPendingIntent(R.id.widget_ring_case, openPi)
 
-        // Direct ANC dock buttons
+        // Direct ANC buttons
         views.setOnClickPendingIntent(R.id.widget_btn_anc, ancPendingIntent(context, 101, AncMode.ANC_DEEP_SMART))
         views.setOnClickPendingIntent(R.id.widget_btn_off, ancPendingIntent(context, 102, AncMode.OFF))
         views.setOnClickPendingIntent(R.id.widget_btn_trans, ancPendingIntent(context, 103, AncMode.TRANSPARENCY))
