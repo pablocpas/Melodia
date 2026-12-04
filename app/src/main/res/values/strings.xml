@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Melodia</string>
+    <string name="qs_tile_anc_label">Control de ruido</string>
+    <string name="widget_description">Batería y control rápido de ANC para tus auriculares</string>
+</resources>
